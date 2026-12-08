@@ -20,16 +20,19 @@ Or if you do not want VS Code or the Docker setup, install your environment manu
 1. Install Ruby and gems to match GitHub Pages versions:
 
    ```sh
-   brew install rv # uses .ruby-version
-   rv ruby install
-   rv run bundle install
+   brew install rv
+   rv ruby install # uses .ruby-version
+   eval "$(rv shell init zsh)"
+   bundle install
    ```
 
 2. Install Node.js, yarn and packages for utilities:
 
    ```sh
+   brew install fnm
    fnm install # uses .node-version
    fnm use
+   eval "$(fnm env)"
    corepack enable
    yarn install
    ```

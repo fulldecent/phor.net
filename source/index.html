@@ -94,6 +94,43 @@ title: William Entriken, get developers, funding & clarity for your tech project
       .invert {
         filter: invert(1);
       }
+
+      .design-scroller {
+        display: flex;
+        gap: 1.25rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 0.25rem;
+        padding-bottom: 1.25rem;
+        scrollbar-gutter: stable;
+      }
+
+      .design-scroller figure {
+        flex: 0 0 18rem;
+        scroll-snap-align: start;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .design-scroller img {
+        width: 100%;
+        height: 14rem;
+        object-fit: contain;
+        background: #f4f1ea;
+        border-radius: 0.25rem;
+      }
+
+      .design-scroller video {
+        width: 100%;
+        height: auto;
+        background: #f4f1ea;
+        border-radius: 0.25rem;
+      }
+
+      .design-scroller figcaption {
+        padding-top: 0.75rem;
+      }
     </style>
   </head>
 
@@ -127,7 +164,7 @@ title: William Entriken, get developers, funding & clarity for your tech project
                 style="width: 80px; height: 80px; object-fit: cover; border: 2px solid #86c69a;"
               >
               <p class="mt-2 mb-0 text-center" style="font-size: 0.75rem; color: #86c69a; max-width: 160px;">
-                Led by William Entriken, ERC-721 lead author and independent digital-asset advisor.
+                Led by William Entriken, the human + agent advocate, and lead author of ERC-721.
               </p>
             </div>
             <div class="d-none d-lg-block text-center flex-grow-1 px-4" style="color: #c4e8d1;">
@@ -567,6 +604,137 @@ title: William Entriken, get developers, funding & clarity for your tech project
           <a href="portfolio" class="text-decoration-none" style="color: #0a3322;"
             >Full client list &amp; case studies &rarr;</a
           >
+        </p>
+      </div>
+    </section>
+
+    <section style="background-color: #fff;">
+      <div class="container-md py-5">
+        <h2 class="fw-bold mb-4">Product design</h2>
+        <p>
+          <strong>Phor Lab does full-scope product design and delivery</strong> for AI agentic products, tech products
+          for tech audiences (B2B SDKs), and modern business practice (<abbr title="Human + agent internal business processes"
+            >H+A</abbr
+          >).
+        </p>
+        <p>Below are some examples we are able to share, with client permission or public domain.</p>
+        <div class="design-scroller" tabindex="0" aria-label="Product design sketches">
+          <figure>
+            <img
+              src="assets/design-images/dmc-how-it-works.webp"
+              width="526"
+              height="800"
+              alt="Notebook page sketching how DMC and Foggie store a file"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">How DMC stores a file</h3>
+              <p class="small mb-0">
+                Phor Lab worked with DMC to understand and position their product, from the customer perspective, across
+                a complex tech ecosystem.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <video
+              src="assets/design-images/hero-intro.webm"
+              width="640"
+              height="360"
+              autoplay
+              loop
+              muted
+              controls
+              playsinline
+              preload="auto"
+            >
+              <a href="https://youtube.com/shorts/uo_kH8eDTNQ">Foggie intro on YouTube</a>
+            </video>
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Product positioning</h3>
+              <p class="small mb-0">
+                Demonstration of product value to drive engineering and marketing in the same direction. A pair of
+                boxes. Files back up every hour and stay encrypted with an access code.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/design-images/dmc-wallet-and-files.webp"
+              width="600"
+              height="800"
+              alt="Notebook page of the DMC wallet login and file drop"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Key app touchpoints</h3>
+              <p class="small mb-0">
+                Working with DMC, we identified the catharsis of the product, to ensure all positive experiences
+                culminate in forward progress for these touchpoints.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/design-images/genobank-lab-certificate.webp"
+              width="800"
+              height="535"
+              alt="GenoBank.io lab certificate flow on a notebook page"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Regulated laboratory integration plan</h3>
+              <p class="small mb-0">
+                GenoBank.io installed new result certificates at 10+ regulated laboratories across Mexico. Phor Lab
+                managed the design negotiation with government and lab SDK roll-out with laboratories.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/design-images/cattle-pass.webp"
+              width="800"
+              height="535"
+              alt="Cattle pass sketch of a cow and a USDA checklist"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Livestock tracking concept</h3>
+              <p class="small mb-0">
+                Created product design based on government cooperation for livestock tracking. Resulted in US patent and
+                successful commercial implementation.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/design-images/apps-are-playgrounds.webp"
+              width="538"
+              height="800"
+              alt="Red-ink notes titled apps are playgrounds"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Agentic AI runner</h3>
+              <p class="small mb-0">
+                Early-stage concept which lead to Tbone.ai, the build-it-yourself AI agent platform.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/design-images/routes-and-tables.webp"
+              width="534"
+              height="800"
+              alt="Route list and database tables for the program runner"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Routes and SOLID design</h3>
+              <p class="small mb-0">
+                A complete study of routes and SOLID design applied to the Tbone.ai product. This high-level plan handed
+                off to junior engineers to build the entire backend system that runs this web application.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+        <p>
+          See more products Phor Lab has shipped with clients in the
+          <a href="portfolio#zero-to-one-products">zero-to-one shipped log</a>.
         </p>
       </div>
     </section>
