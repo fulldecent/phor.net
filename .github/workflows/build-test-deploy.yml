@@ -143,7 +143,8 @@ jobs:
       - name: Install Wrangler CLI
         # Deploy speedup trick reference:
         # https://github.com/cloudflare/wrangler-action/issues/443#issuecomment-5239179516
-        run: npm i wrangler@4
+        # Install outside the repository so npm does not also install the site toolchain.
+        run: npm i wrangler@4 --prefix /tmp/wrangler-cli
       # NOTE: Cloudflare Pages deployments are atomic. The live production URL is only updated
       # once the entire build is verified on their network. Interrupted builds do not affect the live site.
       - name: Preview phor.net on Cloudflare Pages
@@ -159,7 +160,7 @@ jobs:
           set -euo pipefail
           # CNAME is for GitHub Pages. Leave it out so this project stays on pages.dev.
           rm -f CNAME
-          npx wrangler pages deploy . --project-name=phor-net --branch="$DEPLOY_BRANCH" | tee /tmp/wrangler-phor-net.log
+          /tmp/wrangler-cli/node_modules/.bin/wrangler pages deploy . --project-name=phor-net --branch="$DEPLOY_BRANCH" | tee /tmp/wrangler-phor-net.log
           # Wrangler prints the deployment URL first and the branch alias last.
           preview_url="$(grep -Eo 'https://[^ ]+\.pages\.dev[^ ]*' /tmp/wrangler-phor-net.log | head -n1)"
           test -n "$preview_url"
