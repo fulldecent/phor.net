@@ -190,8 +190,8 @@ title: William Entriken, Reading List
 
 <div class="jumbotron">
   <div class="container">
-    <h1 class="display-4">Reading list</h1>
-    <p class="lead">These are books I've read and some brief commentary.</p>
+    <h1 class="fs-4xl">Reading list</h1>
+    <p class="fs-lg">These are books I've read and some brief commentary.</p>
     <p><em>Amazon links on this page include an affiliate code and I'll hopefully get paid if you click them.</em></p>
   </div>
 </div>
@@ -199,7 +199,7 @@ title: William Entriken, Reading List
 <div class="container">
   {% assign books = site.data['reading-list'] | reverse %}
   {% for book in books %}
-    <h3 class="mt-3" id="{{ book.isbn | escape }}">
+    <h3 class="mt-5" id="{{ book.isbn | escape }}">
       {{ book.title | escape }}
       {% assign isbn = book.isbn | strip | remove: '-' %}
       {% if book.amazon != false and isbn != '' and isbn != 'N/A' and isbn != 'NA' and isbn != 'none' %}
@@ -225,14 +225,14 @@ title: William Entriken, Reading List
           {% endif %}
         {% endif %}
         <a
-          class="btn btn-sm btn-outline-primary pull-right"
+          class="btn-sm btn-outline theme-primary float-end"
           href="https://www.amazon.com/exec/obidos/ASIN/{{ amazon_asin | escape }}/phornetandrel-20"
           >Get on Amazon</a
         >
       {% endif %}
     </h3>
     <div class="row">
-      <div class="col-md-5">
+      <div class="md:col-5">
         <dl class="row" style="margin-top:0">
           <dt class="col-4">Author</dt>
           <dd class="col-8">{{ book.author | escape }}</dd>
@@ -271,7 +271,7 @@ title: William Entriken, Reading List
           </dd>
         </dl>
       </div>
-      <div class="col-md-7">
+      <div class="md:col-7">
         <p class="body">{{ book.notes | escape }}</p>
       </div>
     </div>
