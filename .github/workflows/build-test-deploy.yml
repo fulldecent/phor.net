@@ -118,9 +118,9 @@ jobs:
   # Same direct-upload pattern as modern-training-solutions/public-websites.
   preview-deployments:
     name: Preview deployments
-    # Fork pull requests do not receive repository secrets. Skip them so a missing
-    # Cloudflare token does not fail the workflow.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # Production stays on GitHub Pages. Deploy Cloudflare only for same-repository
+    # pull requests. Fork pull requests do not receive repository secrets.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     needs: [build]
     concurrency:
@@ -153,9 +153,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          # Pull requests use pr-NUMBER so a head branch named main cannot publish
-          # the Cloudflare production deployment.
-          DEPLOY_BRANCH: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref_name }}
+          DEPLOY_BRANCH: pr-${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
           # CNAME is for GitHub Pages. Leave it out so this project stays on pages.dev.
