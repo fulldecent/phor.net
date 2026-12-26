@@ -3,16 +3,16 @@ layout: null
 title: William Entriken | human + agent tech development lab
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
   <head>
     <meta charset="utf-8">
     <link rel="icon" type="image/svg+xml" href="/assets/logo-square.svg">
     <title>{{ page.title | escape }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
-      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
       crossorigin="anonymous"
     >
     <link
@@ -32,9 +32,9 @@ title: William Entriken | human + agent tech development lab
     <style>
       :root {
         --bs-body-font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        --bs-primary-rgb: 10, 51, 34;
-        --bs-link-color-rgb: 10, 51, 34;
-        --bs-link-hover-color-rgb: 10, 51, 34;
+        --bs-primary: #0a3322;
+        --bs-link-color: #0a3322;
+        --bs-link-hover-color: #0a3322;
       }
 
       body {
@@ -44,45 +44,45 @@ title: William Entriken | human + agent tech development lab
         text-rendering: optimizeLegibility;
       }
 
-      a:not(.btn) {
+      a:not(.btn):not(.btn-solid):not(.btn-outline) {
         color: #0a3322;
       }
 
-      a:not(.btn):hover {
+      a:not(.btn):not(.btn-solid):not(.btn-outline):hover {
         color: #0a3322;
       }
 
-      a:not(.btn):visited {
+      a:not(.btn):not(.btn-solid):not(.btn-outline):visited {
         color: #0a3322;
       }
 
-      .new-header a:not(.btn),
-      .bg-dark a:not(.btn),
-      footer a:not(.btn) {
+      .new-header a:not(.btn):not(.btn-solid):not(.btn-outline),
+      .bg-black a:not(.btn):not(.btn-solid):not(.btn-outline),
+      footer a:not(.btn):not(.btn-solid):not(.btn-outline) {
         color: #86c69a;
       }
 
-      .new-header a:not(.btn):hover,
-      .bg-dark a:not(.btn):hover,
-      footer a:not(.btn):hover {
+      .new-header a:not(.btn):not(.btn-solid):not(.btn-outline):hover,
+      .bg-black a:not(.btn):not(.btn-solid):not(.btn-outline):hover,
+      footer a:not(.btn):not(.btn-solid):not(.btn-outline):hover {
         color: #c4e8d1;
       }
 
-      .new-header a:not(.btn):visited,
-      .bg-dark a:not(.btn):visited,
-      footer a:not(.btn):visited {
+      .new-header a:not(.btn):not(.btn-solid):not(.btn-outline):visited,
+      .bg-black a:not(.btn):not(.btn-solid):not(.btn-outline):visited,
+      footer a:not(.btn):not(.btn-solid):not(.btn-outline):visited {
         color: #86c69a;
       }
 
-      section[style*='background-color: #0a3322'] a:not(.btn) {
+      section[style*='background-color: #0a3322'] a:not(.btn):not(.btn-solid):not(.btn-outline) {
         color: #c4e8d1;
       }
 
-      section[style*='background-color: #0a3322'] a:not(.btn):hover {
+      section[style*='background-color: #0a3322'] a:not(.btn):not(.btn-solid):not(.btn-outline):hover {
         color: #fff;
       }
 
-      section[style*='background-color: #0a3322'] a:not(.btn):visited {
+      section[style*='background-color: #0a3322'] a:not(.btn):not(.btn-solid):not(.btn-outline):visited {
         color: #c4e8d1;
       }
 
@@ -150,33 +150,35 @@ title: William Entriken | human + agent tech development lab
         overflow: visible;
       }
     </style>
-    <header class="new-header">
-      <nav class="navbar navbar-expand-lg" style="padding: 0;">
-        <div class="container-md py-5">
+    <header class="new-header" data-bs-theme="dark">
+      <nav class="navbar lg:navbar-expand" style="padding: 0; background-color: transparent;">
+        <div class="md:container py-12">
           <div class="d-flex align-items-center justify-content-between w-100">
             <div class="d-flex flex-column align-items-center" style="min-width: 120px;">
               {%- include logo-dark-inline.svg -%}
               <img
-                class="rounded-circle mt-3"
+                class="rounded-circle mt-5"
                 src="images/will.jpeg"
                 alt="William Entriken"
                 style="width: 80px; height: 80px; object-fit: cover; border: 2px solid #86c69a;"
               >
-              <p class="mt-2 mb-0 text-center" style="font-size: 0.75rem; color: #86c69a; max-width: 160px;">
+              <p class="mt-3 mb-0 text-center" style="font-size: 0.75rem; color: #86c69a; max-width: 160px;">
                 Led by William Entriken, the human + agent advocate and lead author of ERC-721.
               </p>
             </div>
-            <div class="d-none d-lg-block text-center flex-grow-1 px-4" style="color: #c4e8d1;">
+            <div class="d-none lg:d-block text-center flex-grow-1 px-7" style="color: #c4e8d1;">
               <p class="fw-bold mb-1" style="font-size: 1.75rem; color: #fff;">Human + agent. Tech development lab.</p>
-              <p class="mb-2" style="font-size: 1rem; color: #86c69a;">
+              <p class="mb-3" style="font-size: 1rem; color: #86c69a;">
                 Hands-on advisory and guides to help founders launch, and grow community around their tech products.
               </p>
-              <div class="d-flex justify-content-center gap-3">
-                <a href="advisory" class="btn btn-light fw-semibold" style="color: #0a3322;">Apply for Advisory</a>
-                <a href="https://hour.gg" class="btn btn-outline-light fw-semibold">Join Free Community Hour</a>
+              <div class="d-flex justify-content-center gap-5 flex-wrap">
+                <a href="advisory" class="btn-solid theme-inverse fw-semibold" style="color: #0a3322;"
+                  >Apply for Advisory</a
+                >
+                <a href="https://hour.gg" class="btn-outline theme-inverse fw-semibold">Join Free Community Hour</a>
               </div>
             </div>
-            <div class="d-flex align-items-center gap-2" style="color: #c4e8d1;">
+            <div class="d-flex align-items-center gap-3" style="color: #c4e8d1;">
               <i class="bi bi-translate" title="Language"></i>
               <span style="color: #fff; cursor: default;" title="English">en</span>
               <a
@@ -189,15 +191,17 @@ title: William Entriken | human + agent tech development lab
               >
             </div>
           </div>
-          <div class="d-lg-none text-center w-100 mt-3" style="color: #c4e8d1;">
+          <div class="lg:d-none text-center w-100 mt-5" style="color: #c4e8d1;">
             <p class="fw-bold mb-1" style="font-size: 1.75rem; color: #fff;">Human + agent. Tech development lab.</p>
-            <p class="mb-2" style="font-size: 1rem; color: #86c69a;">
+            <p class="mb-3" style="font-size: 1rem; color: #86c69a;">
               Hands-on product advisory and practical guides for teams launching tech products and building developer
               communities.
             </p>
-            <div class="d-flex justify-content-center gap-3">
-              <a href="advisory" class="btn btn-light fw-semibold" style="color: #0a3322;">Apply for Advisory</a>
-              <a href="https://hour.gg" class="btn btn-outline-light fw-semibold">Join Free Community Hour</a>
+            <div class="d-flex justify-content-center gap-5 flex-wrap">
+              <a href="advisory" class="btn-solid theme-inverse fw-semibold" style="color: #0a3322;"
+                >Apply for Advisory</a
+              >
+              <a href="https://hour.gg" class="btn-outline theme-inverse fw-semibold">Join Free Community Hour</a>
             </div>
           </div>
         </div>
@@ -211,8 +215,8 @@ title: William Entriken | human + agent tech development lab
         role="presentation"
         style="width: 100%; display: block;"
       >
-      <div class="container-md py-5">
-        <h2 class="fw-bold mb-4">Tech talks win tech customers.</h2>
+      <div class="md:container py-12">
+        <h2 class="fw-bold mb-7">Tech talks win tech customers.</h2>
         <p>
           No matter if your customers are internal or external,
           <strong>your product represents change and needs integrations</strong>.
@@ -225,7 +229,7 @@ title: William Entriken | human + agent tech development lab
         </p>
 
         <div class="row">
-          <div class="col-12 col-lg-7">
+          <div class="col-12 lg:col-7">
             <p>
               For products that depend on a developer community, use
               <strong>the seven-minute test.</strong> Can a slightly interested person make a useful contribution within
@@ -233,7 +237,7 @@ title: William Entriken | human + agent tech development lab
               fix.
             </p>
 
-            <div class="border border-3 border-warning-subtle rounded p-3 my-3">
+            <div class="border border-3 border-warning rounded p-5 my-5">
               <p>
                 <strong><i class="bi bi-magic"></i> Case study — Ethereum &amp; TRON</strong>
               </p>
@@ -246,7 +250,7 @@ title: William Entriken | human + agent tech development lab
               </p>
             </div>
 
-            <div class="row row-cols-2 my-3">
+            <div class="row row-cols-2 my-5">
               <div class="col">
                 <a href="https://x.com/JulianneSloane/status/997511136315674624/photo/1">
                   <img
@@ -273,9 +277,9 @@ title: William Entriken | human + agent tech development lab
               >
             </p>
           </div>
-          <div class="col-12 col-lg-5">
-            <div class="bg-white rounded p-4 shadow-sm">
-              <h3 class="h5 fw-bold mb-3"><i class="bi bi-download"></i> Download the free checklist</h3>
+          <div class="col-12 lg:col-5">
+            <div class="bg-white rounded p-7 shadow-sm">
+              <h3 class="h5 fw-bold mb-5"><i class="bi bi-download"></i> Download the free checklist</h3>
               <p>The seven-minute test is easy to say and hard to pass.</p>
               <p>
                 Seven questions to evaluate whether your project passes the seven-minute test — and what to fix if it
@@ -283,7 +287,7 @@ title: William Entriken | human + agent tech development lab
               </p>
               <a
                 href="advisory"
-                class="btn btn-dark fw-semibold d-block"
+                class="btn-solid theme-inverse fw-semibold d-block"
                 style="background-color: #0a3322; border-color: #0a3322;"
                 >Get the Checklist</a
               >
@@ -294,12 +298,12 @@ title: William Entriken | human + agent tech development lab
     </section>
 
     <section style="background-color: #fff;">
-      <div class="container-md py-5">
-        <h2 class="fw-bold mb-2">Practical playbooks &amp; pull requests</h2>
-        <p class="text-muted mb-4">
+      <div class="md:container py-12">
+        <h2 class="fw-bold mb-3">Practical playbooks &amp; pull requests</h2>
+        <p class="fg-secondary mb-7">
           Build better — the exact frameworks, audits, and strategies behind real advisory sessions.
         </p>
-        <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="row row-cols-1 md:row-cols-2 g-7">
           <div class="col">
             <div class="card h-100 border-0 shadow-sm">
               <div class="card-body">
@@ -371,7 +375,7 @@ title: William Entriken | human + agent tech development lab
                     <i class="bi bi-play-circle"></i> Watch CSH episode 137 &rarr;</a
                   >
                 </p>
-                <small class="text-muted"><i class="bi bi-broadcast"></i> From recent Community Service Hours</small>
+                <small class="fg-secondary"><i class="bi bi-broadcast"></i> From recent Community Service Hours</small>
               </div>
               <div class="card-footer bg-transparent border-0 pt-0">
                 <a href="advisory" class="text-decoration-none fw-semibold" style="color: #0a3322;"
@@ -444,27 +448,27 @@ title: William Entriken | human + agent tech development lab
       >
     </section>
 
-    <section style="background-color: #0a3322; color: #fff;">
-      <div class="container-md py-4">
-        <h2 class="fw-bold mb-2">Private advisory for product teams</h2>
-        <p class="mb-3" style="color: #86c69a;">
+    <section data-bs-theme="dark" style="background-color: #0a3322; color: #fff;">
+      <div class="md:container py-7">
+        <h2 class="fw-bold mb-3">Private advisory for product teams</h2>
+        <p class="mb-5" style="color: #86c69a;">
           Join the free <a href="https://hour.gg">Community Hour</a>, or see the <a href="advisory">retainer</a>.
         </p>
 
-        <h3 class="h5 fw-bold mb-3">Engagement model</h3>
-        <div class="row row-cols-1 row-cols-md-2">
+        <h3 class="h5 fw-bold mb-5">Engagement model</h3>
+        <div class="row row-cols-1 md:row-cols-2">
           <div class="col">
             <ul style="color: #c4e8d1;">
-              <li class="mb-2">Bring your white paper and review feasibility</li>
-              <li class="mb-2">Prepare your project pitch for internal sale/private investors</li>
-              <li class="mb-2">Benchmark your product plan against other market offerings</li>
+              <li class="mb-3">Bring your white paper and review feasibility</li>
+              <li class="mb-3">Prepare your project pitch for internal sale/private investors</li>
+              <li class="mb-3">Benchmark your product plan against other market offerings</li>
             </ul>
           </div>
           <div class="col">
             <ul style="color: #c4e8d1;">
-              <li class="mb-2">Review implementation, audit contracts, deliver attestation document</li>
-              <li class="mb-2">Fight to get and onboard your first customers</li>
-              <li class="mb-2">Weekly cadence with your CEO and CTO working on execution</li>
+              <li class="mb-3">Review implementation, audit contracts, deliver attestation document</li>
+              <li class="mb-3">Fight to get and onboard your first customers</li>
+              <li class="mb-3">Weekly cadence with your CEO and CTO working on execution</li>
             </ul>
           </div>
         </div>
@@ -479,10 +483,10 @@ title: William Entriken | human + agent tech development lab
         style="width: 100%; display: block;"
       >
 
-      <div class="container-md py-5 text-center">
-        <h2 class="fw-bold mb-4">Selected projects and client work</h2>
+      <div class="md:container py-12 text-center">
+        <h2 class="fw-bold mb-7">Selected projects and client work</h2>
         <p>Product, advisory, security, and community work examples are below.</p>
-        <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap mb-4" style="opacity: 0.7;">
+        <div class="d-flex justify-content-center align-items-center gap-7 flex-wrap mb-7" style="opacity: 0.7;">
           <img
             src="assets/client-logos/ey.svg"
             title="Independent contractor to EY, Feb–Dec 2019, on the token design behind Nightfall"
@@ -547,7 +551,7 @@ title: William Entriken | human + agent tech development lab
             style="max-height: 2.5rem;"
           >
         </div>
-        <p class="text-muted">
+        <p class="fg-secondary">
           <a href="portfolio" class="text-decoration-none" style="color: #0a3322;"
             >Full client list &amp; case studies &rarr;</a
           >
@@ -556,8 +560,8 @@ title: William Entriken | human + agent tech development lab
     </section>
 
     <section style="background-color: #fff;">
-      <div class="container-md py-5">
-        <h2 class="fw-bold mb-4">Product design &amp; delivery</h2>
+      <div class="md:container py-12">
+        <h2 class="fw-bold mb-7">Product design &amp; delivery</h2>
         <p>
           <strong>Phor Lab does full-scope product design and delivery</strong> for AI agentic products, products for
           technical audiences such as B2B SDKs, and
@@ -686,13 +690,13 @@ title: William Entriken | human + agent tech development lab
     </section>
 
     <section id="speaking" style="background-color: #fff;">
-      <div class="container-md py-5">
-        <h2 class="fw-bold mb-4">Recent talks &amp; regulatory work</h2>
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="md:container py-12">
+        <h2 class="fw-bold mb-7">Recent talks &amp; regulatory work</h2>
+        <div class="row row-cols-1 md:row-cols-2 lg:row-cols-3 g-7">
           <div class="col">
             <div class="card h-100 border-0 shadow-sm">
               <div class="card-body">
-                <time class="text-muted small" datetime="2025-06-10">2025-06-10</time>
+                <time class="fg-secondary small" datetime="2025-06-10">2025-06-10</time>
                 <h3 class="h6 fw-bold mt-1">SEC Crypto Task Force meeting</h3>
                 <p class="card-text small">Met with the SEC Crypto Task Force, 10 Jun 2025.</p>
                 <a
@@ -713,7 +717,7 @@ title: William Entriken | human + agent tech development lab
                 alt="BananaConf Tallinn"
               >
               <div class="card-body">
-                <time class="text-muted small" datetime="2024-04-22">2024-04-22</time>
+                <time class="fg-secondary small" datetime="2024-04-22">2024-04-22</time>
                 <h3 class="h6 fw-bold mt-1">BananaConf Tallinn</h3>
                 <p class="card-text small">Baltic regulatory climate and the end of money laundering.</p>
                 <a
@@ -734,7 +738,7 @@ title: William Entriken | human + agent tech development lab
                 alt="NFT NYC 10 year plan"
               >
               <div class="card-body">
-                <time class="text-muted small" datetime="2021-11-01">2021-11-01</time>
+                <time class="fg-secondary small" datetime="2021-11-01">2021-11-01</time>
                 <h3 class="h6 fw-bold mt-1">NFT.NYC</h3>
                 <p class="card-text small">Vision for NFTs, year 4 of a 10-year plan.</p>
                 <a
@@ -750,7 +754,7 @@ title: William Entriken | human + agent tech development lab
           <div class="col">
             <div class="card h-100 border-0 shadow-sm">
               <div class="card-body">
-                <time class="text-muted small" datetime="2024-06-08">2024-06-08</time>
+                <time class="fg-secondary small" datetime="2024-06-08">2024-06-08</time>
                 <h3 class="h6 fw-bold mt-1">China workshop</h3>
                 <p class="card-text small">
                   Hands-on developer workshop teaching blockchain and smart contract deployment.
@@ -761,7 +765,7 @@ title: William Entriken | human + agent tech development lab
           <div class="col">
             <div class="card h-100 border-0 shadow-sm">
               <div class="card-body">
-                <time class="text-muted small" datetime="2023-11-07">2023-11-07</time>
+                <time class="fg-secondary small" datetime="2023-11-07">2023-11-07</time>
                 <h3 class="h6 fw-bold mt-1">IRS public comments</h3>
                 <p class="card-text small">
                   Public comments for IRS gross proceeds and basis reporting by brokers for digital asset transactions.
@@ -784,7 +788,7 @@ title: William Entriken | human + agent tech development lab
                 alt="Funding science research"
               >
               <div class="card-body">
-                <time class="text-muted small" datetime="2023-04-12">2023-04-12</time>
+                <time class="fg-secondary small" datetime="2023-04-12">2023-04-12</time>
                 <h3 class="h6 fw-bold mt-1">DeSci NYC</h3>
                 <p class="card-text small">Funding science research, inspired by the first data DAO in the 1900s.</p>
                 <a
@@ -798,7 +802,7 @@ title: William Entriken | human + agent tech development lab
             </div>
           </div>
         </div>
-        <p class="text-muted text-center mt-4">
+        <p class="fg-secondary text-center mt-7">
           <a href="speaking" class="text-decoration-none" style="color: #0a3322;"
             >Full speaking history &amp; topics &rarr;</a
           >
@@ -813,74 +817,76 @@ title: William Entriken | human + agent tech development lab
     </section>
 
     <!-- Final CTA -->
-    <section style="background-color: #0a3322; color: #fff;">
-      <div class="container-md py-5 text-center">
-        <h2 class="fw-bold mb-3">Building a tech product?</h2>
-        <p class="lead mb-4" style="color: #c4e8d1;">
+    <section data-bs-theme="dark" style="background-color: #0a3322; color: #fff;">
+      <div class="md:container py-12 text-center">
+        <h2 class="fw-bold mb-5">Building a tech product?</h2>
+        <p class="fs-lg mb-7" style="color: #c4e8d1;">
           Phor Lab helps teams design products, plan integrations, and improve the path from first use to adoption.
           Let's discuss what your team is building.
         </p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-          <a href="advisory" class="btn btn-light btn-lg fw-semibold" style="color: #0a3322;">Apply for Advisory</a>
-          <a href="https://hour.gg" class="btn btn-outline-light btn-lg fw-semibold">Join Free Community Hour</a>
+        <div class="d-flex justify-content-center gap-5 flex-wrap">
+          <a href="advisory" class="btn-solid theme-inverse btn-lg fw-semibold" style="color: #0a3322;"
+            >Apply for Advisory</a
+          >
+          <a href="https://hour.gg" class="btn-outline theme-inverse btn-lg fw-semibold">Join Free Community Hour</a>
         </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-dark text-light">
-      <div class="container-md py-5">
-        <div class="row row-cols-1 row-cols-md-2 g-4">
+    <footer class="bg-black fg-white">
+      <div class="md:container py-12">
+        <div class="row row-cols-1 md:row-cols-2 g-7">
           <div class="col">
-            <h6 class="fw-bold mb-3">Explore more</h6>
+            <h6 class="fw-bold mb-5">Explore more</h6>
             <ul class="list-unstyled">
-              <li class="mb-2"><a class="link-light text-decoration-none" href="advisory">Advisory services</a></li>
-              <li class="mb-2">
-                <a class="link-light text-decoration-none" href="https://blog.phor.net">Practical guides</a>
+              <li class="mb-3"><a class="fg-white text-decoration-none" href="advisory">Advisory services</a></li>
+              <li class="mb-3">
+                <a class="fg-white text-decoration-none" href="https://blog.phor.net">Practical guides</a>
               </li>
-              <li class="mb-2">
-                <a class="link-light text-decoration-none" href="portfolio">Portfolio &amp; case studies</a>
+              <li class="mb-3">
+                <a class="fg-white text-decoration-none" href="portfolio">Portfolio &amp; case studies</a>
               </li>
-              <li class="mb-2">
-                <a class="link-light text-decoration-none" href="speaking">Speaking &amp; policy work</a>
+              <li class="mb-3">
+                <a class="fg-white text-decoration-none" href="speaking">Speaking &amp; policy work</a>
               </li>
             </ul>
           </div>
           <div class="col">
-            <h6 class="fw-bold mb-3">Follow</h6>
+            <h6 class="fw-bold mb-5">Follow</h6>
             <ul class="list-unstyled">
-              <li class="mb-2">
+              <li class="mb-3">
                 <a
-                  class="link-light text-decoration-none"
+                  class="fg-white text-decoration-none"
                   href="https://x.com/fulldecent"
                   target="_blank"
                   ><i class="bi bi-twitter-x"></i> X</a
                 >
               </li>
-              <li class="mb-2">
+              <li class="mb-3">
                 <a
-                  class="link-light text-decoration-none"
+                  class="fg-white text-decoration-none"
                   href="https://www.linkedin.com/in/fulldecent"
                   target="_blank"
                   ><i class="bi bi-linkedin"></i> LinkedIn</a
                 >
               </li>
-              <li class="mb-2">
+              <li class="mb-3">
                 <a
-                  class="link-light text-decoration-none"
+                  class="fg-white text-decoration-none"
                   href="https://www.youtube.com/@fulldecent"
                   target="_blank"
                   ><i class="bi bi-youtube"></i> YouTube</a
                 >
               </li>
-              <li class="mb-2">
+              <li class="mb-3">
                 <a
-                  class="link-light text-decoration-none"
+                  class="fg-white text-decoration-none"
                   href="https://github.com/fulldecent"
                   target="_blank"
                   ><i class="bi bi-github"></i> GitHub
                   <span
-                    class="badge bg-secondary"
+                    class="badge theme-secondary"
                     style="vertical-align: middle;"
                     >top 1%</span
                   ></a
@@ -891,7 +897,7 @@ title: William Entriken | human + agent tech development lab
         </div>
 
         <!-- π easter egg -->
-        <div class="mt-5 pt-3">
+        <div class="mt-12 pt-5">
           <div class="row">
             <div class="col"><i class="bi bi-globe" aria-hidden="true"></i> Philadelphia, USA / 中国上海</div>
             <div class="col text-end">
@@ -899,41 +905,41 @@ title: William Entriken | human + agent tech development lab
               <span id="pi-trigger" style="cursor: pointer; opacity: 0.5;" title="The Net (1995)">&pi;</span>
             </div>
           </div>
-          <div id="praetorian" class="d-none mt-4">
-            <div class="row row-cols-1 row-cols-md-2 g-3">
+          <div id="praetorian" class="d-none mt-7">
+            <div class="row row-cols-1 md:row-cols-2 g-5">
               <div class="col">
                 <ul class="list-unstyled">
-                  <li class="mb-2">
-                    <a class="link-light text-decoration-none" href="/resume.pdf"
+                  <li class="mb-3">
+                    <a class="fg-white text-decoration-none" href="/resume.pdf"
                       ><i class="bi bi-file-pdf"></i> Resume (PDF)</a
                     >
                   </li>
-                  <li class="mb-2">
+                  <li class="mb-3">
                     <a
-                      class="link-light text-decoration-none"
+                      class="fg-white text-decoration-none"
                       href="weixin://contacts/profile/858772059"
                       >微信</a
                     >
                   </li>
-                  <li class="mb-2">
+                  <li class="mb-3">
                     <a
-                      class="link-light text-decoration-none"
+                      class="fg-white text-decoration-none"
                       href="https://www.tiktok.com/@fulldecent"
                       target="_blank"
                       >TikTok</a
                     >
                   </li>
-                  <li class="mb-2">
+                  <li class="mb-3">
                     <a
-                      class="link-light text-decoration-none"
+                      class="fg-white text-decoration-none"
                       href="https://v.douyin.com/iF2k8E1p/ 1@9.com"
                       target="_blank"
                       >抖音</a
                     >
                   </li>
-                  <li class="mb-2">
+                  <li class="mb-3">
                     <a
-                      class="link-light text-decoration-none"
+                      class="fg-white text-decoration-none"
                       href="https://discord.com/channels/@me/fulldecent"
                       target="_blank"
                       >Discord</a
@@ -943,51 +949,51 @@ title: William Entriken | human + agent tech development lab
               </div>
               <div class="col">
                 <ul class="list-unstyled">
-                  <li class="mb-2">
+                  <li class="mb-3">
                     <a
-                      class="link-light text-decoration-none"
+                      class="fg-white text-decoration-none"
                       href="https://scholar.google.com/citations?user=4rGYvTgAAAAJ"
                       target="_blank"
                       >Google Scholar</a
                     >
                     <a
-                      class="link-light text-decoration-none"
+                      class="fg-white text-decoration-none"
                       href="https://orcid.org/0009-0007-7213-2503"
                       target="_blank"
                       >ORCID</a
                     >
                     <a
-                      class="link-light text-decoration-none"
+                      class="fg-white text-decoration-none"
                       href="https://www.ncbi.nlm.nih.gov/myncbi/10KBpumYs9mEf8/bibliography/public/"
                       target="_blank"
                       >PubMed</a
                     >
                   </li>
-                  <li class="mb-2">
+                  <li class="mb-3">
                     <a
-                      class="link-light text-decoration-none"
+                      class="fg-white text-decoration-none"
                       href="https://web.archive.org/web/20260612015324/https://en.wikipedia.org/wiki/William_Entriken"
                       target="_blank"
                       >Wikipedia</a
                     >
                     <a
-                      class="link-light text-decoration-none"
+                      class="fg-white text-decoration-none"
                       href="https://baike.baidu.com/item/William%20Entriken/68607357"
                       target="_blank"
                       >百度百科</a
                     >
                   </li>
-                  <li class="mb-2">
+                  <li class="mb-3">
                     <a
-                      class="link-light text-decoration-none"
+                      class="fg-white text-decoration-none"
                       href="https://www.instagram.com/wmedesign/"
                       target="_blank"
                       >Instagram</a
                     >
                   </li>
-                  <li class="mb-2">
+                  <li class="mb-3">
                     <a
-                      class="link-light text-decoration-none"
+                      class="fg-white text-decoration-none"
                       href="https://blog.phor.net/"
                       target="_blank"
                       >Blog</a
@@ -1002,12 +1008,15 @@ title: William Entriken | human + agent tech development lab
     </footer>
 
     <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
       crossorigin="anonymous"
     ></script>
-    <script>
-      document.querySelectorAll('[title]').forEach((el) => new bootstrap.Tooltip(el));
+    <script type="module">
+      import { Tooltip } from 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js';
+
+      document.querySelectorAll('[title]').forEach((el) => Tooltip.getOrCreateInstance(el));
 
       document.getElementById('pi-trigger').addEventListener('click', function () {
         document.getElementById('praetorian').classList.toggle('d-none');

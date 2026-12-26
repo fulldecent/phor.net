@@ -3,12 +3,12 @@ layout: phor
 title: Speaking & policy work
 ---
 <div class="container">
-  <p class="lead">Learn about emerging tech, public policy and entrepreneurship at my workshops and speeches.</p>
+  <p class="fs-lg">Learn about emerging tech, public policy and entrepreneurship at my workshops and speeches.</p>
 
   <!-- Featured talks -->
-  <section class="my-5">
+  <section class="my-12">
     <h2 class="fw-bold">Featured talks</h2>
-    <div class="row row-cols-2 row-cols-lg-3 g-4">
+    <div class="row row-cols-2 lg:row-cols-3 g-7">
       <figure class="col">
         <a href="https://www.youtube.com/watch?v=tJ-xaTTsZfo">
           <img
@@ -86,7 +86,7 @@ title: Speaking & policy work
       </figure>
     </div>
 
-    <figure class="my-4">
+    <figure class="my-7">
       <img
         src="assets/on-stage.jpg"
         class="w-100 rounded"
@@ -100,7 +100,7 @@ title: Speaking & policy work
   <hr>
 
   <!-- Speaking history -->
-  <section class="my-5">
+  <section class="my-12">
     <h2 class="fw-bold" id="speaking">Speaking history</h2>
     <ul id="speaking-events">
       <li>
@@ -147,7 +147,7 @@ title: Speaking & policy work
   <hr>
 
   <!-- Regulatory & policy work -->
-  <section class="my-5">
+  <section class="my-12">
     <h2 class="fw-bold">Regulatory &amp; policy work</h2>
     <ul>
       <li>
@@ -171,7 +171,7 @@ title: Speaking & policy work
   <hr>
 
   <!-- Credentials -->
-  <section class="my-5">
+  <section class="my-12">
     <h2 class="fw-bold">Credentials</h2>
     <ul>
       <li>
@@ -194,7 +194,7 @@ title: Speaking & policy work
   <hr>
 
   <!-- Press coverage -->
-  <section class="my-5">
+  <section class="my-12">
     <h2 class="fw-bold">Press coverage</h2>
     <ul>
       {% for press-coverage in site.data['press-coverage'] %}
@@ -217,10 +217,10 @@ title: Speaking & policy work
   <hr>
 
   <!-- Extra stuff for stalkers -->
-  <section class="my-5">
+  <section class="my-12">
     <h2 class="fw-bold">Extra stuff for stalkers</h2>
     <div class="row">
-      <div class="col-md-4">
+      <div class="md:col-4">
         <h3 class="h5">Math</h3>
         <ul>
           <li>
@@ -248,7 +248,7 @@ title: Speaking & policy work
           <li>My wife and I run a boudoir photography studio. Check out https://glamourphilly.com/</li>
         </ul>
       </div>
-      <div class="col-md-4">
+      <div class="md:col-4">
         <h3 class="h5">Things I made that you can buy</h3>
         <ul>
           <li>
@@ -296,7 +296,7 @@ title: Speaking & policy work
           </li>
         </ul>
       </div>
-      <div class="col-md-4">
+      <div class="md:col-4">
         <h3 class="h5">Professional associations</h3>
         <ul>
           <li>
@@ -342,7 +342,7 @@ title: Speaking & policy work
 
   <hr>
 
-  <section class="my-5">
+  <section class="my-12">
     <h2 class="fw-bold">Résumé</h2>
     <p>
       <a href="/resume.pdf"><i class="bi bi-file-pdf"></i> Resume (PDF)</a>
@@ -365,7 +365,7 @@ title: Speaking & policy work
       const link = document.createElement('a');
       link.href = tweetURL;
       link.target = '_blank';
-      link.classList.add('btn', 'btn-primary', 'btn-sm', 'my-1');
+      link.classList.add('btn-solid', 'theme-primary', 'btn-sm', 'my-1');
       link.innerHTML = "I'm going too";
       el.insertBefore(link, el.firstChild);
     }
