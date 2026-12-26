@@ -120,6 +120,9 @@ jobs:
   # Same direct-upload pattern as modern-training-solutions/public-websites.
   preview-deployments:
     name: Preview deployments
+    # Fork pull requests do not receive repository secrets. Skip them so a missing
+    # preview password does not fail the workflow.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     needs: [build]
     concurrency:
@@ -194,12 +197,13 @@ jobs:
               `Branch: \`${context.payload.pull_request.head.ref}\``,
             ].join('\n');
 
-            const { data: comments } = await github.rest.issues.listComments({
+            const comments = await github.paginate(github.rest.issues.listComments, {
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
+              per_page: 100,
             });
-            const existing = comments.find(c => c.body.includes(MARKER));
+            const existing = comments.find(c => c.user.login === 'github-actions[bot]' && c.body.includes(MARKER));
 
             if (existing) {
               await github.rest.issues.updateComment({

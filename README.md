@@ -55,7 +55,7 @@ Access your site at <http://127.0.0.1:4000> (or see other "server address" in co
 
 ### Preview deployments
 
-Production stays on GitHub Pages. `.github/workflows/build-test-deploy.yml` uploads the Jekyll build to the Cloudflare Pages project `phor-net` with Wrangler. A deployment whose branch is `main` is the Pages production deployment for that project. Any other branch is a preview. Pull requests get a comment with the preview URL.
+Production stays on GitHub Pages. `.github/workflows/build-test-deploy.yml` uploads the Jekyll build to the Cloudflare Pages project `phor-net` with Wrangler. A deployment whose branch is `main` is the Pages production deployment for that project. Any other branch is a preview. Pull requests from this repository get a comment with the preview URL. Fork pull requests do not receive the preview secrets, so they are not deployed.
 
 Cloudflare is not given access to this repository. The workflow refreshes a Cloudflare access token, then runs:
 
