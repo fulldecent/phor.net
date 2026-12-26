@@ -23,6 +23,8 @@ export default defineConfig({
       "error",
       {
         skipRegexes: ["dont-check-this.example.com"],
+        // HEAD checks are blocked on some live pages. Rows are exact URLs a browser confirmed.
+        manuallyReviewedPath: "test/manually-reviewed-external-links.csv",
       },
     ],
     "wcag/h37": [

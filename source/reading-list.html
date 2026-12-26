@@ -201,11 +201,35 @@ title: William Entriken, Reading List
   {% for book in books %}
     <h3 class="mt-3" id="{{ book.isbn | escape }}">
       {{ book.title | escape }}
+      {% assign isbn = book.isbn | strip | remove: '-' %}
+      {% if book.amazon != false and isbn != '' and isbn != 'N/A' and isbn != 'NA' and isbn != 'none' %}
+        {% assign amazon_asin = isbn %}
+        {% assign isbn_size = isbn | size %}
+        {% if isbn_size == 13 %}
+          {% assign prefix = isbn | slice: 0, 3 %}
+          {% if prefix == '978' %}
+            {% assign core = isbn | slice: 3, 9 %}
+            {% assign sum = 0 %}
+            {% for i in (0..8) %}
+              {% assign digit = core | slice: i, 1 | plus: 0 %}
+              {% assign weight = 10 | minus: i %}
+              {% assign sum = digit | times: weight | plus: sum %}
+            {% endfor %}
+            {% assign remainder = sum | modulo: 11 %}
+            {% assign check = 11 | minus: remainder | modulo: 11 %}
+            {% if check == 10 %}
+              {% assign amazon_asin = core | append: 'X' %}
+            {% else %}
+              {% assign amazon_asin = core | append: check %}
+            {% endif %}
+          {% endif %}
+        {% endif %}
       <a
         class="btn btn-sm btn-outline-primary pull-right"
-        href="https://www.amazon.com/exec/obidos/ASIN/{{ book.isbn | escape }}/phornetandrel-20"
+        href="https://www.amazon.com/exec/obidos/ASIN/{{ amazon_asin | escape }}/phornetandrel-20"
         >Get on Amazon</a
       >
+      {% endif %}
     </h3>
     <div class="row">
       <div class="col-md-5">
