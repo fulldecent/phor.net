@@ -159,8 +159,8 @@ jobs:
           # CNAME is for GitHub Pages. Leave it out so this project stays on pages.dev.
           rm -f CNAME
           /tmp/wrangler-cli/node_modules/.bin/wrangler pages deploy . --project-name=phor-net --branch="$DEPLOY_BRANCH" | tee /tmp/wrangler-phor-net.log
-          # Wrangler prints the deployment URL first and the branch alias last.
-          preview_url="$(grep -Eo 'https://[^ ]+\.pages\.dev[^ ]*' /tmp/wrangler-phor-net.log | head -n1)"
+          # Wrangler prints the deployment hash URL first and the branch alias last.
+          preview_url="$(grep -Eo 'https://[^ ]+\.pages\.dev[^ ]*' /tmp/wrangler-phor-net.log | tail -n1)"
           test -n "$preview_url"
           echo "preview-url=$preview_url" >> "$GITHUB_OUTPUT"
 
