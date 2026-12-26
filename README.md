@@ -53,6 +53,17 @@ yarn dev
 
 Access your site at <http://127.0.0.1:4000> (or see other "server address" in console output).
 
+### Preview deployments
+
+Production stays on GitHub Pages. `.github/workflows/build-test-deploy.yml` uploads the Jekyll build to the Cloudflare Pages project `phor-net` with Wrangler. A deployment whose branch is `main` is the Pages production deployment for that project. Any other branch is a preview. Pull requests get a comment with the preview URL.
+
+Cloudflare is not given access to this repository. The workflow refreshes a Cloudflare access token, then runs:
+
+```sh
+rm -f build/CNAME
+npx wrangler pages deploy build --project-name=phor-net --branch main
+```
+
 ### Linting
 
 Perform code linting (this does not require building the site):

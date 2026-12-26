@@ -11,6 +11,8 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  deployments: write
+  pull-requests: write
 
 # Allow only one concurrent deployment per branch
 concurrency:
@@ -113,3 +115,104 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Push the Jekyll build to Cloudflare Pages. Production stays on GitHub Pages.
+  # Same direct-upload pattern as modern-training-solutions/public-websites.
+  preview-deployments:
+    name: Preview deployments
+    runs-on: ubuntu-latest
+    needs: [build]
+    concurrency:
+      group: preview-deployments-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    outputs:
+      preview_url: ${{ steps.preview.outputs.preview-url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download build artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: build-artifact
+          path: build/
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      # Cloudflare rotates the OAuth refresh token on every use. A Worker keeps
+      # that login and returns an access token. Reusing a token that is still
+      # valid means a second deploy does not rotate the login.
+      - name: Refresh Cloudflare access token
+        env:
+          PREVIEW_AUTH_URL: ${{ vars.PREVIEW_AUTH_URL }}
+          PREVIEW_AUTH_PASSWORD: ${{ secrets.PREVIEW_AUTH_PASSWORD }}
+        run: node .github/scripts/preview-cloudflare-auth.mjs
+      - name: Install Wrangler CLI
+        # Deploy speedup trick reference:
+        # https://github.com/cloudflare/wrangler-action/issues/443#issuecomment-5239179516
+        run: npm i wrangler@4
+      # NOTE: Cloudflare Pages deployments are atomic. The live production URL is only updated
+      # once the entire build is verified on their network. Interrupted builds do not affect the live site.
+      - name: Preview phor.net on Cloudflare Pages
+        id: preview
+        working-directory: build
+        env:
+          DEPLOY_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          # CNAME is for GitHub Pages. Leave it out so this project stays on pages.dev.
+          rm -f CNAME
+          npx wrangler pages deploy . --project-name=phor-net --branch="$DEPLOY_BRANCH" | tee /tmp/wrangler-phor-net.log
+          preview_url="$(grep -Eo 'https://[^ ]+\.pages\.dev[^ ]*' /tmp/wrangler-phor-net.log | tail -n1)"
+          test -n "$preview_url"
+          echo "preview-url=$preview_url" >> "$GITHUB_OUTPUT"
+
+  # Post the preview URL on the pull request, updated in place on later pushes.
+  post-preview-urls:
+    name: Post preview URLs
+    runs-on: ubuntu-latest
+    needs: [preview-deployments]
+    if: github.event_name == 'pull_request' && needs.preview-deployments.result == 'success'
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const MARKER = '<!-- preview-urls -->';
+            const url = '${{ needs.preview-deployments.outputs.preview_url }}';
+            if (!url) return;
+
+            const body = [
+              MARKER,
+              '### Preview deployments',
+              '',
+              '| Site | URL |',
+              '|------|-----|',
+              `| [phor.net](${url}) | ${url} |`,
+              '',
+              `Branch: \`${context.payload.pull_request.head.ref}\``,
+            ].join('\n');
+
+            const { data: comments } = await github.rest.issues.listComments({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+            });
+            const existing = comments.find(c => c.body.includes(MARKER));
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                comment_id: existing.id,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: body,
+              });
+            }
