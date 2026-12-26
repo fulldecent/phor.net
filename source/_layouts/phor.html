@@ -2,7 +2,7 @@
 layout: null
 ---
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang | default: ' en' }}">
+<html lang="{{ page.lang | default: site.lang | default: ' en' }}" data-bs-theme="light">
   <head>
     {% include head.html %}
     <link
@@ -68,8 +68,8 @@ layout: null
   </head>
 
   <body class="bg-1">
-    <header class="phor-header" style="background-color: #0a3322; padding-bottom: 1.5rem;">
-      <nav class="navbar">
+    <header class="phor-header" style="background-color: #0a3322; padding-bottom: 1.5rem;" data-bs-theme="dark">
+      <nav class="navbar" style="background-color: transparent;">
         <div class="container d-flex align-items-center justify-content-between">
           <a class="navbar-brand p-0" href="/">
             {%- include logo-dark-inline.svg -%}
@@ -104,7 +104,7 @@ layout: null
 
     <!-- CTA -->
     {% unless page.url contains '/advisory' %}
-      <section class="mt-12" style="background-color: #0a3322; color: #fff;">
+      <section class="mt-12" data-bs-theme="dark" style="background-color: #0a3322; color: #fff;">
         <div class="container py-12">
           <h2 class="fw-bold mb-3">Build with Phor Lab</h2>
           <p style="color: #c4e8d1;">

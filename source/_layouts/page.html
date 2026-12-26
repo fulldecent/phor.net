@@ -2,7 +2,7 @@
 layout: null
 ---
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang | default: ' en' }}">
+<html lang="{{ page.lang | default: site.lang | default: ' en' }}" data-bs-theme="light">
   <head>
     {% include head.html %}
     <link
@@ -44,8 +44,8 @@ layout: null
   </head>
 
   <body class="bg-1">
-    <header style="background-color: #0a3322;">
-      <nav class="navbar">
+    <header style="background-color: #0a3322;" data-bs-theme="dark">
+      <nav class="navbar" style="background-color: transparent;">
         <div class="container">
           <a class="navbar-brand" href="/" style="color: #fff;"
             >William Entriken
