@@ -17,19 +17,22 @@ Use VS Code and the [Dev Containers extension](https://marketplace.visualstudio.
 
 Or if you do not want VS Code or the Docker setup, install your environment manually:
 
-1. Install Ruby and gems to match GitHub Pages versions:
+1. Install Ruby and gems for the GitHub Pages series. [.ruby-version](.ruby-version) holds the series, and `rv` installs the latest patch of that series:
 
    ```sh
-   brew install rv # uses .ruby-version
-   rv ruby install
-   rv run bundle install
+   brew install rv
+   rv ruby install # uses .ruby-version
+   eval "$(rv shell init zsh)"
+   bundle install
    ```
 
 2. Install Node.js, yarn and packages for utilities:
 
    ```sh
+   brew install fnm
    fnm install # uses .node-version
    fnm use
+   eval "$(fnm env)"
    corepack enable
    yarn install
    ```
@@ -104,10 +107,10 @@ Do this every month or so and please send a PR here if you see updates available
    yarn upgrade-interactive
    ```
 
-2. Get updated Ruby + gems GitHub Pages uses, no PR for this, the lock file is git-ignored
+2. Update the Ruby pin to the series GitHub Pages is running. Newer GitHub-hosted runner images publish only the latest patch of each series, so [.ruby-version](.ruby-version) holds the series and [ruby/setup-ruby](https://github.com/ruby/setup-ruby#supported-platforms) installs the latest patch of that series. The lock file is git-ignored.
 
    ```sh
-   curl -s https://pages.github.com/versions.json | jq -r .ruby > .ruby-version
+   curl -s https://pages.github.com/versions.json | jq -r .ruby | cut -d. -f1,2 > .ruby-version
    rv ruby install
    rv run bundle install
    ```
@@ -118,7 +121,7 @@ Do this every month or so and please send a PR here if you see updates available
 
 ## References
 
-1. This website is built based on [best practices documented in github-pages-template](https://github.com/fulldecent/github-pages-template), release 1.9.0.
+1. This website is built based on [best practices documented in github-pages-template](https://github.com/fulldecent/github-pages-template), release 1.9.1.
 2. Setting up Docker
    1. We would prefer an open-source-licensed Docker implementation that runs at native speed on Mac, Linux and Windows. For Mac, you may prefer to [install Colima](https://github.com/abiosoft/colima?tab=readme-ov-file#installation) which is open source but about 5x slower than the OrbStack recommended above.
-3. We use the github-pages gem instead of Jekyll because GitHub Pages [uses those specific versions](https://pages.github.com/versions/) instead of what is in your Gemfile.lock. This is also why we add Gemfile.lock to .gitignore.
+3. We use the github-pages gem instead of Jekyll because GitHub Pages [uses those specific versions](https://pages.github.com/versions/) instead of what is in your Gemfile.lock. This is also why we add Gemfile.lock to .gitignore. [.ruby-version](.ruby-version) records the Pages Ruby series. Newer GitHub Actions runner images publish only the latest patch of each series, so CI and `rv` install that latest patch.

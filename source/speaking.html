@@ -114,9 +114,13 @@ title: Speaking & policy work
           <time datetime="{{ speaking-event.date | escape }}">
             {{- speaking-event.date | escape -}}
           </time>
-          <a href="{{ speaking-event.url | escape }}">
+          {% if speaking-event.url contains '://' or speaking-event.url contains 'mailto:' %}
+            <a href="{{ speaking-event.url | escape }}">
+              {{- speaking-event.title | escape -}}
+            </a>
+          {% else %}
             {{- speaking-event.title | escape -}}
-          </a>
+          {% endif %}
           {% if speaking-event.coverage %}
             /
             {% for coverage in speaking-event.coverage %}

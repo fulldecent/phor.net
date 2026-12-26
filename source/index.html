@@ -1,6 +1,6 @@
 ---
 layout: null
-title: William Entriken, get developers, funding & clarity for your tech project
+title: William Entriken | human + agent tech development lab
 ---
 <!doctype html>
 <html lang="en">
@@ -10,18 +10,17 @@ title: William Entriken, get developers, funding & clarity for your tech project
     <title>{{ page.title | escape }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
       rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
       crossorigin="anonymous"
     >
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-      integrity="sha256-pdY4ejLKO67E0CM2tbPtq1DJ3VGDVVdqAR6j3ZwdiE4="
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+      integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ"
       crossorigin="anonymous"
     >
-    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet">
     <link href="{% link /assets/site.css %}" rel="stylesheet">
     <link href="{{ page.url | prepend: site.baseurl | prepend: site.url | escape }}" rel="canonical">
     <link
@@ -94,6 +93,43 @@ title: William Entriken, get developers, funding & clarity for your tech project
       .invert {
         filter: invert(1);
       }
+
+      .design-scroller {
+        display: flex;
+        gap: 1.25rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 0.25rem;
+        padding-bottom: 1.25rem;
+        scrollbar-gutter: stable;
+      }
+
+      .design-scroller figure {
+        flex: 0 0 18rem;
+        scroll-snap-align: start;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .design-scroller img {
+        width: 100%;
+        height: 14rem;
+        object-fit: contain;
+        background: #f4f1ea;
+        border-radius: 0.25rem;
+      }
+
+      .design-scroller video {
+        width: 100%;
+        height: auto;
+        background: #f4f1ea;
+        border-radius: 0.25rem;
+      }
+
+      .design-scroller figcaption {
+        padding-top: 0.75rem;
+      }
     </style>
   </head>
 
@@ -127,16 +163,13 @@ title: William Entriken, get developers, funding & clarity for your tech project
                 style="width: 80px; height: 80px; object-fit: cover; border: 2px solid #86c69a;"
               >
               <p class="mt-2 mb-0 text-center" style="font-size: 0.75rem; color: #86c69a; max-width: 160px;">
-                Led by William Entriken, ERC-721 lead author and independent digital-asset advisor.
+                Led by William Entriken, the human + agent advocate and lead author of ERC-721.
               </p>
             </div>
             <div class="d-none d-lg-block text-center flex-grow-1 px-4" style="color: #c4e8d1;">
-              <p class="fw-bold mb-1" style="font-size: 1.75rem; color: #fff;">
-                Find funding. Tempt talent. Build better.
-              </p>
+              <p class="fw-bold mb-1" style="font-size: 1.75rem; color: #fff;">Human + agent. Tech development lab.</p>
               <p class="mb-2" style="font-size: 1rem; color: #86c69a;">
-                Executive advisory and practical guides to help founders launch secure products, attract top developers
-                &amp; communities, and pitch investors confidently
+                Hands-on advisory and guides to help founders launch, and grow community around their tech products.
               </p>
               <div class="d-flex justify-content-center gap-3">
                 <a href="advisory" class="btn btn-light fw-semibold" style="color: #0a3322;">Apply for Advisory</a>
@@ -157,12 +190,10 @@ title: William Entriken, get developers, funding & clarity for your tech project
             </div>
           </div>
           <div class="d-lg-none text-center w-100 mt-3" style="color: #c4e8d1;">
-            <p class="fw-bold mb-1" style="font-size: 1.75rem; color: #fff;">
-              Find funding. Tempt talent. Build better.
-            </p>
+            <p class="fw-bold mb-1" style="font-size: 1.75rem; color: #fff;">Human + agent. Tech development lab.</p>
             <p class="mb-2" style="font-size: 1rem; color: #86c69a;">
-              Executive advisory and practical guides to help founders launch secure products, attract top developers
-              &amp; communities, and pitch investors confidently
+              Hands-on product advisory and practical guides for teams launching tech products and building developer
+              communities.
             </p>
             <div class="d-flex justify-content-center gap-3">
               <a href="advisory" class="btn btn-light fw-semibold" style="color: #0a3322;">Apply for Advisory</a>
@@ -174,15 +205,31 @@ title: William Entriken, get developers, funding & clarity for your tech project
     </header>
 
     <section style="background-color: #f8f9fa;">
-      <img src="{% link assets/divider-1.svg %}" alt="" style="width: 100%; display: block;">
+      <img
+        src="{% link assets/divider-1.svg %}"
+        alt=""
+        role="presentation"
+        style="width: 100%; display: block;"
+      >
       <div class="container-md py-5">
-        <h2 class="fw-bold mb-4">Tempt tech talent in seven minutes or less</h2>
+        <h2 class="fw-bold mb-4">Tech talks win tech customers.</h2>
+        <p>
+          No matter if your customers are internal or external,
+          <strong>your product represents change and needs integrations</strong>.
+        </p>
+        <p>
+          Help your team connect the product to stakeholder needs, explain how it works with existing systems, and show
+          customers and developers how to get started. That means clear demos and documentation, plus understandable
+          <abbr title="Application programming interfaces, how tech products connect to other systems">APIs</abbr> and
+          <abbr title="Software development kits, tools and guides for using your product">SDKs</abbr>.
+        </p>
+
         <div class="row">
           <div class="col-12 col-lg-7">
             <p>
-              The critical step for attracting developers to your community is helping them <em>compile the code</em>.
-              Here's the test: if a slightly interested end user could contribute something useful to your project
-              within seven minutes, your community is growing. If not, you have a problem no amount of marketing can
+              For products that depend on a developer community, use
+              <strong>the seven-minute test.</strong> Can a slightly interested person make a useful contribution within
+              seven minutes? If so, your community is growing. If not, you have a problem no amount of marketing can
               fix.
             </p>
 
@@ -248,7 +295,7 @@ title: William Entriken, get developers, funding & clarity for your tech project
 
     <section style="background-color: #fff;">
       <div class="container-md py-5">
-        <h2 class="fw-bold mb-2">Practical playbooks &amp; live advisory examples</h2>
+        <h2 class="fw-bold mb-2">Practical playbooks &amp; pull requests</h2>
         <p class="text-muted mb-4">
           Build better — the exact frameworks, audits, and strategies behind real advisory sessions.
         </p>
@@ -256,38 +303,10 @@ title: William Entriken, get developers, funding & clarity for your tech project
           <div class="col">
             <div class="card h-100 border-0 shadow-sm">
               <div class="card-body">
-                <h3 class="h5 fw-bold">Business plan &amp; white paper reviews that actually get funded</h3>
+                <h3 class="h5 fw-bold">Incident response</h3>
                 <p class="card-text">
-                  Watch me dissect an entire airplane-leasing business plan in real time — securitization, revenue
-                  models, liquidation mechanics, and exactly which parts should be on-chain. This is the same deep-dive
-                  review you get in your first advisory session.
-                </p>
-                <p class="mb-1">
-                  <a
-                    href="https://hour.gg/episodes/2025-11-13-episode-137"
-                    class="text-decoration-none"
-                    style="color: #0a3322;"
-                  >
-                    <i class="bi bi-play-circle"></i> Watch CSH episode 137 &rarr;</a
-                  >
-                </p>
-                <small class="text-muted"><i class="bi bi-broadcast"></i> From recent Community Service Hours</small>
-              </div>
-              <div class="card-footer bg-transparent border-0 pt-0">
-                <a href="advisory" class="text-decoration-none fw-semibold" style="color: #0a3322;"
-                  >See what your white paper review looks like &rarr;</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="col">
-            <div class="card h-100 border-0 shadow-sm">
-              <div class="card-body">
-                <h3 class="h5 fw-bold">Smart contract audits &amp; zero-day protection</h3>
-                <p class="card-text">
-                  Before you ship, know the exact risks no one talks about: bad message signing, dApp admin takeovers,
-                  and browser zero-days that can kill your product overnight.
+                  Call us, before(!) or after you suffer a security exploit. We post original research and help
+                  governments/private entities secure their systems.
                 </p>
                 <p class="mb-1">
                   <a
@@ -329,6 +348,34 @@ title: William Entriken, get developers, funding & clarity for your tech project
               <div class="card-footer bg-transparent border-0 pt-0">
                 <a href="advisory" class="text-decoration-none fw-semibold" style="color: #0a3322;"
                   >Download the audit checklist &rarr;</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h3 class="h5 fw-bold">Business plan &amp; white paper review</h3>
+                <p class="card-text">
+                  Watch me dissect an entire airplane-leasing business plan in real time — securitization, revenue
+                  models, liquidation mechanics, and exactly which parts should be on-chain. This is the same deep-dive
+                  review you get in your first advisory session.
+                </p>
+                <p class="mb-1">
+                  <a
+                    href="https://hour.gg/episodes/2025-11-13-episode-137"
+                    class="text-decoration-none"
+                    style="color: #0a3322;"
+                  >
+                    <i class="bi bi-play-circle"></i> Watch CSH episode 137 &rarr;</a
+                  >
+                </p>
+                <small class="text-muted"><i class="bi bi-broadcast"></i> From recent Community Service Hours</small>
+              </div>
+              <div class="card-footer bg-transparent border-0 pt-0">
+                <a href="advisory" class="text-decoration-none fw-semibold" style="color: #0a3322;"
+                  >See what your white paper review looks like &rarr;</a
                 >
               </div>
             </div>
@@ -392,15 +439,16 @@ title: William Entriken, get developers, funding & clarity for your tech project
       <img
         src="{% link assets/divider-1.svg %}"
         alt=""
+        role="presentation"
         style="width: 100%; display: block; transform: rotate(180deg); margin-bottom: -1px;"
       >
     </section>
 
     <section style="background-color: #0a3322; color: #fff;">
       <div class="container-md py-5">
-        <h2 class="fw-bold mb-2">Private advisory for serious founders</h2>
+        <h2 class="fw-bold mb-2">Private advisory for product teams</h2>
         <p class="mb-4" style="color: #86c69a;">
-          White-paper review, code audit, market entry strategy, and weekly execution cadence with your CEO and CTO.
+          Strategy, technical reviews, launch planning, and a weekly execution cadence with your CEO and CTO.
         </p>
 
         <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
@@ -416,9 +464,11 @@ title: William Entriken, get developers, funding & clarity for your tech project
                 <h3 class="card-title fw-bold display-6">Free</h3>
                 <ul class="list-unstyled mt-3 mb-4 text-start">
                   <li class="mb-2"><i class="bi bi-check text-success"></i> Advice for your project</li>
-                  <li class="mb-2"><i class="bi bi-x" style="color: #ff6b6b;"></i> All calls public</li>
+                  <li class="mb-2">
+                    <i class="bi bi-x" style="color: #ff6b6b;"></i> No private calls (all calls are public)
+                  </li>
                   <li class="mb-2"><i class="bi bi-x" style="color: #ff6b6b;"></i> No asynchronous work</li>
-                  <li class="mb-2"><i class="bi bi-x" style="color: #ff6b6b;"></i> We are not affiliated</li>
+                  <li class="mb-2"><i class="bi bi-x" style="color: #ff6b6b;"></i> No affiliation</li>
                 </ul>
                 <a href="https://hour.gg" class="btn btn-outline-light fw-semibold d-block">Apply to Join</a>
               </div>
@@ -493,11 +543,16 @@ title: William Entriken, get developers, funding & clarity for your tech project
     </section>
 
     <section style="background-color: #f8f9fa;">
-      <img src="{% link assets/divider-1.svg %}" alt="" style="width: 100%; display: block;">
+      <img
+        src="{% link assets/divider-1.svg %}"
+        alt=""
+        role="presentation"
+        style="width: 100%; display: block;"
+      >
 
       <div class="container-md py-5 text-center">
-        <h2 class="fw-bold mb-4">Projects I've helped launch</h2>
-        <p>Tap each logo for a quick brief.</p>
+        <h2 class="fw-bold mb-4">Selected projects and client work</h2>
+        <p>Product, advisory, security, and community work examples are below.</p>
         <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap mb-4" style="opacity: 0.7;">
           <img
             src="assets/client-logos/ey.svg"
@@ -556,7 +611,7 @@ title: William Entriken, get developers, funding & clarity for your tech project
             style="max-height: 2.5rem;"
           >
           <img
-            src="assets/project-images/mts%20160.png"
+            src="assets/project-images/mts 160.png"
             title="150,000+ enrollments and $600k+ statewide Pennsylvania training contracts at 98%+ completion"
             alt="Pacific Medical Training"
             class="img-fluid"
@@ -572,6 +627,136 @@ title: William Entriken, get developers, funding & clarity for your tech project
     </section>
 
     <section style="background-color: #fff;">
+      <div class="container-md py-5">
+        <h2 class="fw-bold mb-4">Product design &amp; delivery</h2>
+        <p>
+          <strong>Phor Lab does full-scope product design and delivery</strong> for AI agentic products, products for
+          technical audiences such as B2B SDKs, and
+          <abbr title="Human + agent workflows for internal business processes">human + agent workflows</abbr>.
+        </p>
+        <p>Below are some examples we are able to share, with client permission or public domain.</p>
+        <div class="design-scroller" tabindex="0" aria-label="Product design sketches">
+          <figure>
+            <img
+              src="assets/design-images/dmc-how-it-works.webp"
+              width="526"
+              height="800"
+              alt="Notebook page sketching how DMC and Foggie store a file"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">How DMC stores a file</h3>
+              <p class="small mb-0">
+                Phor Lab worked with DMC to understand and position their product, from the customer perspective, across
+                a complex tech ecosystem.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <video
+              src="assets/design-images/hero-intro.webm"
+              width="640"
+              height="360"
+              autoplay
+              loop
+              muted
+              controls
+              playsinline
+              preload="auto"
+            >
+              <a href="https://youtube.com/shorts/uo_kH8eDTNQ">Foggie intro on YouTube</a>
+            </video>
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Product positioning</h3>
+              <p class="small mb-0">
+                Demonstration of product value to drive engineering and marketing in the same direction. A pair of
+                boxes. Files back up every hour and stay encrypted with an access code.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/design-images/dmc-wallet-and-files.webp"
+              width="600"
+              height="800"
+              alt="Notebook page of the DMC wallet login and file drop"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Key app touchpoints</h3>
+              <p class="small mb-0">
+                Working with DMC, we identified the catharsis of the product, to ensure all positive experiences
+                culminate in forward progress for these touchpoints.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/design-images/genobank-lab-certificate.webp"
+              width="800"
+              height="535"
+              alt="GenoBank.io lab certificate flow on a notebook page"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Regulated laboratory integration plan</h3>
+              <p class="small mb-0">
+                GenoBank.io installed new result certificates at 10+ regulated laboratories across Mexico. Phor Lab
+                managed the design negotiation with government and lab SDK roll-out with laboratories.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/design-images/cattle-pass.webp"
+              width="800"
+              height="535"
+              alt="Cattle pass sketch of a cow and a USDA checklist"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Livestock tracking concept</h3>
+              <p class="small mb-0">
+                Created product design based on government cooperation for livestock tracking. Resulted in US patent and
+                successful commercial implementation.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/design-images/apps-are-playgrounds.webp"
+              width="538"
+              height="800"
+              alt="Red-ink notes titled apps are playgrounds"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Agentic AI runner</h3>
+              <p class="small mb-0">
+                Early-stage concept which lead to Tbone.ai, the build-it-yourself AI agent platform.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/design-images/routes-and-tables.webp"
+              width="534"
+              height="800"
+              alt="Route list and database tables for the program runner"
+            >
+            <figcaption>
+              <h3 class="h6 fw-bold mt-1">Routes and SOLID design</h3>
+              <p class="small mb-0">
+                A complete study of routes and SOLID design applied to the Tbone.ai product. This high-level plan handed
+                off to junior engineers to build the entire backend system that runs this web application.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+        <p>
+          See more products Phor Lab has shipped with clients in the
+          <a href="portfolio#zero-to-one-products">zero-to-one shipped log</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="speaking" style="background-color: #fff;">
       <div class="container-md py-5">
         <h2 class="fw-bold mb-4">Recent talks &amp; regulatory work</h2>
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
@@ -693,6 +878,7 @@ title: William Entriken, get developers, funding & clarity for your tech project
       <img
         src="{% link assets/divider-1.svg %}"
         alt=""
+        role="presentation"
         style="width: 100%; display: block; transform: scaleX(-1) scaleY(-1);"
       >
     </section>
@@ -700,13 +886,13 @@ title: William Entriken, get developers, funding & clarity for your tech project
     <!-- Final CTA -->
     <section style="background-color: #0a3322; color: #fff;">
       <div class="container-md py-5 text-center">
-        <h2 class="fw-bold mb-3">Ready to find funding, tempt talent, and build better?</h2>
+        <h2 class="fw-bold mb-3">Building a tech product?</h2>
         <p class="lead mb-4" style="color: #c4e8d1;">
-          If your pricing page says 'call us,' you have not launched. I can get you to a first working product with a
-          ruthless MVP.
+          Phor Lab helps teams design products, plan integrations, and improve the path from first use to adoption.
+          Let's discuss what your team is building.
         </p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-          <a href="advisory" class="btn btn-light btn-lg fw-semibold" style="color: #0a3322;">Enroll in Advisory</a>
+          <a href="advisory" class="btn btn-light btn-lg fw-semibold" style="color: #0a3322;">Apply for Advisory</a>
           <a href="https://hour.gg" class="btn btn-outline-light btn-lg fw-semibold">Join Free Community Hour</a>
         </div>
       </div>
@@ -887,8 +1073,8 @@ title: William Entriken, get developers, funding & clarity for your tech project
     </footer>
 
     <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
       crossorigin="anonymous"
     ></script>
     <script>
